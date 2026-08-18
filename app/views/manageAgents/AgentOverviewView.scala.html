@@ -24,6 +24,7 @@
         govukPagination: GovukPagination,
         govukErrorSummary: GovukErrorSummary,
         govukRadios : GovukRadios,
+        govukNotificationBanner: GovukNotificationBanner,
         p: Paragraph,
         formHelper: FormWithCSRF,
         h1: H1,
@@ -34,7 +35,8 @@
         maybeSummaryList:   Option[SummaryList],
         pagination:         Option[Pagination],
         paginationInfoText: Option[String],
-        paginationIndex:    Int
+        paginationIndex:    Int,
+        limitReached:       Boolean
 )(
         implicit request: Request[_],
         messages: Messages
@@ -54,15 +56,10 @@
             @successNotificationBanner("manageAgents.agentDetails.submitAgent.notification", agentName)
         }
 
-        @request.flash.get("agentsLimitReached").map { _ =>
-            @govukErrorSummary(
-                ErrorSummary(
-                    title = Text(messages("error.summary.title")),
-                    errorList = Seq(
-                        ErrorLink(
-                            content = Text(messages("manageAgents.agentDetails.limitReached"))
-                        )
-                    )
+        @if(limitReached) {
+            @govukNotificationBanner(
+                NotificationBanner(
+                    content = Text(messages("manageAgents.agentDetails.limitReached"))
                 )
             )
         }
@@ -94,18 +91,19 @@
 
             @pagination.map(govukPagination(_))
 
-            @govukRadios(
-                RadiosViewModel.yesNo(
-                    field = form("value"),
-                    legend = LegendViewModel(messages("manageAgents.agentDetails.addAnotherAgent")).asPageSubHeading()
+            @if(!limitReached){
+                @govukRadios(
+                    RadiosViewModel.yesNo(
+                        field = form("value"),
+                        legend = LegendViewModel(messages("manageAgents.agentDetails.addAnotherAgent")).asPageSubHeading()
+                    )
                 )
-            )
+            }
 
             @govukButton(
-                ButtonViewModel(messages("manageAgents.agentDetails.addAgentButtonText"))
-                .withCssClass("govuk-!-margin-top-2")
+                ButtonViewModel(messages("site.continue"))
+                    .withCssClass("govuk-!-margin-top-2")
             )
         }
-
 
 }
