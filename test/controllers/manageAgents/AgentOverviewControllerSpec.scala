@@ -198,7 +198,7 @@ class AgentOverviewControllerSpec extends SpecBase with MockitoSugar with AgentD
           body must include("paginationIndex=2")
         }
       }
-    "must redirect to StartAddAgentController when user select yes(true) option" in new Setup {
+    "must redirect to BeforeYouStartController when user select yes(true) option" in new Setup {
         when(service.getAllAgentDetails(any())(any()))
           .thenReturn(Future.successful(agents22))
 
@@ -209,7 +209,7 @@ class AgentOverviewControllerSpec extends SpecBase with MockitoSugar with AgentD
           val result = route(application, request).value
 
           status(result) mustEqual SEE_OTHER
-          redirectLocation(result).value mustEqual startAddAgentRouteUrl
+          redirectLocation(result).value mustEqual controllers.manageAgents.routes.BeforeYouStartController.onPageLoad().url
         }
       }
     "must redirect to managementUrl when user select no(false) option" in new Setup {

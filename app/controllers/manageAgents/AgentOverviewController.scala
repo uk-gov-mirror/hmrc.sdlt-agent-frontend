@@ -106,7 +106,7 @@ class AgentOverviewController @Inject()(
 
               value =>
                 if (value) {
-                  Redirect(controllers.manageAgents.routes.StartAddAgentController.onPageLoad())
+                  Redirect(controllers.manageAgents.routes.BeforeYouStartController.onPageLoad())
                 } else {
                   Redirect(appConfig.managementAtAGlanceUrl)
                 }
